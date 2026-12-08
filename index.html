@@ -681,6 +681,8 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 <style>
 .pager{display:none;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:26px;padding-bottom:56px;border-top:1px solid var(--line);margin-top:10px}
 .v-chap .pager{display:flex}
+.credit{padding-bottom:28px}.credit p{margin:0;font-size:12.5px;color:var(--sub);opacity:.85}
+body.v-cover{position:relative;min-height:100svh}.v-cover .credit{position:absolute;left:0;right:0;bottom:0;padding-bottom:18px}.v-chap .pager{padding-bottom:22px}
 .pager a{text-decoration:none;display:flex;flex-direction:column;min-height:56px;justify-content:center;padding:8px 18px;border-radius:14px;background:var(--soft);max-width:48%}
 .pager a:hover{background:var(--soft2)}
 .pager a small{color:var(--sub);font-size:13px}.pager a span{font-weight:700}
@@ -698,6 +700,7 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
   <a class="prev" href="#cover"><small>← 이전 역</small><span></span></a>
   <a class="next" href="#cover"><small>다음 역 →</small><span></span></a>
 </nav>
+<footer class="wrap credit"><p>AI 활용 (웹사이트 제작)</p></footer>
 <div class="lb-ov" role="dialog" aria-modal="true" aria-label="자료 크게 보기"><button type="button" class="lb-x" aria-label="크게 보기 닫기">닫기 ✕</button><img alt=""></div>
 
 <script>
