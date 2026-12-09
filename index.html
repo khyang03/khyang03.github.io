@@ -12,7 +12,7 @@
    PICTURE: 가로 노선도(현재 역 표시가 미끄러지듯 이동), 장 화면 상단의 역명판, 활동별 실제 자료.
    COLOUR and TYPE: 짙은 회색 바탕(다크 기본), 밝은 회색 글자, 노선 색 초록 하나. Pretendard.
    LAYOUT: 표지 → 노선도 → 장(역명판, 문서형 블록, 이전·다음 역). PC와 모바일(767px 이하) 두 가지. */
-:root{color-scheme:dark;--bg:#16191e;--ink:#e2e5e9;--sub:#9aa2ad;--line:#2a2f37;--soft:#1f232a;--soft2:#252a32;--main:#d9dde2;--ln:#3dbb7a;--lnd:#0f1a14;--warn:#f0954a;--ln3:#8cc84b;--hl:#7ea6ff;--ln2:#2fb5a3;--focus:#6a96ff}
+:root{color-scheme:dark;--bg:#16191e;--ink:#e2e5e9;--sub:#9aa2ad;--line:#2a2f37;--soft:#1f232a;--soft2:#252a32;--main:#d9dde2;--ln:#3dbb7a;--lnd:#0f1a14;--warn:#f0954a;--ln3:#8cc84b;--hl:#7ea6ff;--ln2:#2fb5a3;--focus:#6a96ff;--hl-bg:#1b2436;--warn-bg:#271e15;--ln-bg:#18241e}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.75 "Pretendard","Noto Sans CJK KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all}
 a{color:inherit}:focus-visible{outline:2.5px solid var(--focus);outline-offset:3px;border-radius:4px}
@@ -74,7 +74,7 @@ h1,h2,h3,h4{line-height:1.3;text-wrap:balance;margin:0}
 .cover h1{font-size:clamp(40px,6.4vw,80px);font-weight:800;letter-spacing:-.03em;line-height:1.05}
 .mbr{display:none}@media(max-width:767px){.mbr{display:inline}}
 .who{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:10px 28px}
-.who div{display:flex;gap:8px;align-items:baseline}.who dt{font-size:13.5px;color:var(--sub)}.who dd{margin:0;font-size:17px;font-weight:700}
+.who div{display:flex;gap:8px;align-items:baseline}.who dt{font-size:13px;color:var(--sub)}.who dd{margin:0;font-size:16px;font-weight:700}
 .edge{margin-top:clamp(56px,10vh,110px);height:14px;border-radius:3px;background:radial-gradient(circle,#c9a227 1.6px,transparent 2px) 0 0/10px 7px,#3a3320;opacity:.55}
 .cover .road{margin-top:26px}
 .depot{position:relative;margin-top:clamp(40px,8vh,90px);height:56px;overflow:hidden}
@@ -100,7 +100,7 @@ h1,h2,h3,h4{line-height:1.3;text-wrap:balance;margin:0}
   <div class="depot" aria-hidden="true"><div class="rail"></div><div class="runner"><svg class="ctrain" viewBox="-124 -12 230 24" aria-hidden="true"><rect class="bd" x="-120" y="-9" width="40" height="18" rx="4"/><rect class="wn" x="-114" y="-5" width="7" height="6" rx="1"/><rect class="wn" x="-104" y="-5" width="7" height="6" rx="1"/><rect class="wn" x="-94" y="-5" width="7" height="6" rx="1"/><rect class="cp" x="-80" y="-2" width="4" height="4"/><rect class="bd" x="-76" y="-9" width="40" height="18" rx="4"/><rect class="wn" x="-70" y="-5" width="7" height="6" rx="1"/><rect class="wn" x="-60" y="-5" width="7" height="6" rx="1"/><rect class="wn" x="-50" y="-5" width="7" height="6" rx="1"/><rect class="cp" x="-36" y="-2" width="4" height="4"/><rect class="bd" x="-32" y="-9" width="40" height="18" rx="4"/><rect class="wn" x="-26" y="-5" width="7" height="6" rx="1"/><rect class="wn" x="-16" y="-5" width="7" height="6" rx="1"/><rect class="wn" x="-6" y="-5" width="7" height="6" rx="1"/><rect class="cp" x="8" y="-2" width="4" height="4"/><rect class="bd" x="12" y="-9" width="40" height="18" rx="4"/><rect class="wn" x="18" y="-5" width="7" height="6" rx="1"/><rect class="wn" x="28" y="-5" width="7" height="6" rx="1"/><rect class="wn" x="38" y="-5" width="7" height="6" rx="1"/><path class="bd" d="M56 -9 H82 Q98 -8 102 5 Q102 9 97 9 H56 Z"/><rect class="wn" x="62" y="-5" width="7" height="6" rx="1"/><path class="wn" d="M76 -5 H84 Q93 -4 96 1 H76 Z"/><rect class="st2" x="-120" y="3" width="216" height="2"/></svg></div></div>
   <div class="edge" aria-hidden="true"></div>
   <nav class="road" data-k="cover" aria-label="노선도">
-    <p class="hint"><span class="lbadge">평생학습선</span>역을 누르면 해당 장으로 이동합니다</p>
+    <p class="hint"><span class="lbadge">평생학습선</span>역을 누르면 그 장으로 이동합니다</p>
   </nav>
 </section>
 
@@ -122,13 +122,13 @@ h1,h2,h3,h4{line-height:1.3;text-wrap:balance;margin:0}
 <style>
 .signwrap{display:none}.v-chap .signwrap{display:block}
 .sign:focus,.sign:focus-visible{outline:none}
-.sign{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--soft);border-radius:14px;border-bottom:7px solid var(--ln);padding:18px 20px}
+.sign{margin-top:18px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;background:var(--soft);border-radius:12px;border-bottom:7px solid var(--ln);padding:18px 20px}
 .sign a{text-decoration:none;display:flex;flex-direction:column;min-height:48px;justify-content:center;padding:4px 8px;border-radius:10px}
 .sign a:hover{background:var(--soft2)}
-.sign small{font-size:12.5px;color:var(--sub)}.sign a span{font-weight:700;font-size:15px}
+.sign small{font-size:13px;color:var(--sub)}.sign a span{font-weight:700;font-size:14.5px}
 .sign .sp span::before{content:"‹ ";color:var(--ln)}.sign .sn{text-align:right}.sign .sn span::after{content:" ›";color:var(--ln)}
 .sign .sc{display:flex;align-items:center;gap:12px;justify-content:center}
-.sign .code{flex:none;width:40px;height:40px;border-radius:50%;background:#eef1f4;color:#16191e;border:5px solid var(--ln);display:grid;place-items:center;font-weight:800;font-size:15px}
+.sign .code{flex:none;width:40px;height:40px;border-radius:50%;background:#eef1f4;color:#16191e;border:5px solid var(--ln);display:grid;place-items:center;font-weight:800;font-size:14.5px}
 .sign strong{font-size:clamp(20px,2.8vw,28px);font-weight:800;letter-spacing:-.01em}
 @media(max-width:767px){.sign{grid-template-columns:1fr 1fr;padding:14px}.sign .sc{grid-column:1/-1;order:-1;justify-content:flex-start}}
 </style>
@@ -151,12 +151,12 @@ h1,h2,h3,h4{line-height:1.3;text-wrap:balance;margin:0}
 .motto{margin:0;padding:4px 0 4px 20px;border-left:4px solid var(--hl)}
 .motto p{margin:0;font-size:clamp(19px,2.2vw,23px);font-weight:800;line-height:1.55;color:var(--hl);word-break:keep-all;text-wrap:pretty}
 @media(max-width:767px){.motto{padding-left:16px}}
-.prof{background:var(--soft);border:1px solid var(--line);border-left:6px solid var(--ln);border-radius:12px;padding:18px 22px}
+.prof{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--ln);border-radius:12px;padding:18px 22px}
 .prof dl{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .prof dl>div+div{border-left:1px solid var(--line);padding-left:18px}
 .prof dt{font-size:13px;color:var(--sub);margin-bottom:2px}
-.prof dd{margin:0;font-size:16.5px;font-weight:800}
-.prof>p{margin:0;color:var(--sub);font-size:15px}
+.prof dd{margin:0;font-size:16px;font-weight:800}
+.prof>p{margin:0;color:var(--sub);font-size:14.5px}
 @media(max-width:767px){.prof dl{grid-template-columns:minmax(0,1fr)}.prof dl>div+div{border-left:0;padding-left:0}}
 .ic2{width:38px;height:38px;padding:8px;border-radius:10px;flex:none;fill:none;stroke:var(--c,var(--ln));stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;background:color-mix(in srgb,var(--c,var(--ln)) 15%,transparent)}
 .card.str{border-top:4px solid var(--ln)}
@@ -168,25 +168,25 @@ p{margin:0 0 10px}
 .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 @media(max-width:767px){.g2,.g3{grid-template-columns:minmax(0,1fr)}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.card{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-.card h4{font-size:16.5px;font-weight:700;margin:0 0 6px}
-.card p{font-size:15.5px;color:var(--sub);margin:0}
+.card{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+.card h4{font-size:16px;font-weight:700;margin:0 0 6px}
+.card p{font-size:16px;color:var(--sub);margin:0}
 .card .k{display:block;font-size:13px;color:var(--sub);margin-bottom:4px}
-.card.good{background:#17202e;border-color:#2c4266;border-left:6px solid #5b8cff}.card.good .k{color:var(--hl);font-weight:700}
-.card.fix{background:#271e15;border-color:#5a3d22;border-left:6px solid var(--warn)}.card.fix .k{color:var(--warn);font-weight:700}
+.card.good{background:var(--hl-bg);border-color:#2c4266;border-left:5px solid #5b8cff}.card.good .k{color:var(--hl);font-weight:700}
+.card.fix{background:var(--warn-bg);border-color:#5a3d22;border-left:5px solid var(--warn)}.card.fix .k{color:var(--warn);font-weight:700}
 .card.good p,.card.fix p{color:var(--ink)}
 ul.dot{list-style:none;margin:0;padding:0}
-ul.dot li{position:relative;padding-left:16px;margin:0 0 6px;font-size:15.5px}
+ul.dot li{position:relative;padding-left:16px;margin:0 0 6px;font-size:16px}
 ul.dot li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:6px;border-radius:50%;background:var(--ln)}
-.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl{width:100%;border-collapse:collapse;font-size:14.5px}
 .tbl th{text-align:left;font-size:13px;font-weight:600;color:var(--sub);padding:0 14px 10px 0;border-bottom:1.5px solid var(--main)}
 .tbl td{padding:12px 14px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .tbl td:first-child{font-weight:700;white-space:nowrap}
-@media(max-width:767px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:2px 0}.tbl td::before{content:attr(data-l);display:block;font-size:12.5px;color:var(--sub);font-weight:500}.tbl td:first-child::before{display:none}}
-.note{border-left:4px solid var(--warn);background:#261c14;border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px}
+@media(max-width:767px){.tbl thead{display:none}.tbl tr{display:grid;padding:10px 0;border-bottom:1px solid var(--line)}.tbl td{border:0;padding:2px 0}.tbl td::before{content:attr(data-l);display:block;font-size:13px;color:var(--sub);font-weight:500}.tbl td:first-child::before{display:none}}
+.note{border-left:4px solid var(--warn);background:var(--warn-bg);border-radius:0 10px 10px 0;padding:12px 16px;font-size:14.5px}
 .note b{color:var(--warn)}
 .note.lim{align-self:start}.note.lim dl{margin:8px 0 0;display:grid;gap:10px}.note.lim dt{font-size:13px;font-weight:700;color:var(--ink)}.note.lim dd{margin:0;font-size:14.5px;color:var(--sub)}
-.tag{display:inline-block;border:1.5px solid #3a404a;border-radius:999px;padding:1px 11px;font-size:13.5px;font-weight:600;margin:0 6px 6px 0}
+.tag{display:inline-block;border:1.5px solid #3a404a;border-radius:999px;padding:1px 11px;font-size:13px;font-weight:600;margin:0 6px 6px 0}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft2)}
 .st::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sub)}
 .st.run::before{background:var(--ln);box-shadow:0 0 0 0 var(--ln);animation:beat 1.8s infinite}
@@ -196,13 +196,12 @@ figure{margin:0}
 figure:has(.shot){background:#0f1216;border:1px solid #2c323b;border-radius:12px;padding:8px 8px 0;overflow:hidden}
 .shot{display:block;width:100%;height:auto;border-radius:7px;cursor:zoom-in;background:#0f1216;filter:brightness(.78) saturate(.7) contrast(.95);transition:filter .3s}
 figure:hover .shot,.shot:focus-visible{filter:none}
-figcaption{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--sub);padding:8px 4px 9px}
+figcaption{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--sub);padding:8px 4px 9px}
 figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--ln)}
 .sheets .shot{aspect-ratio:3/4;object-fit:cover;object-position:top}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 @media(max-width:767px){.gal{grid-template-columns:minmax(0,1fr)}}
-.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
-.reveal.in{opacity:1;transform:none}
+.reveal{opacity:1}
 </style>
 <main class="wrap">
 
@@ -219,18 +218,26 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
     </div>
   </div>
   <div class="blk reveal">
-    <h3>나의 성격과 강점</h3>
-    <div class="g3">
-      <div class="card str"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/></svg><h4>책임감과 꾸준함</h4><p>맡은 역할을 책임감 있게 수행하고, 필요한 내용을 꾸준히 배우려 한다.</p></div>
-      <div class="card str"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h4>꼼꼼함</h4><p>데이터와 문서를 체계적으로 정리하고, 부족하거나 잘못된 부분을 점검한다.</p></div>
-      <div class="card str"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c.6-.3 1.3-.5 2-.5 2.8 0 5 2.2 5 5"/></svg><h4>배려와 성찰</h4><p>다른 사람의 관점을 받아들이고 대상에 맞게 소통하며, 나의 생각과 접근 방식을 돌아본다.</p></div>
+    <h3>성격유형 검사 결과</h3>
+    <p class="muted mb-src">PersonalityKey 「MBTI 64가지 성격 유형 테스트」 · 2026년 12월 5일 검사</p>
+    <div class="mb">
+      <div class="mb-res"><span class="k">검사 결과</span><b>ISFJ-A-H</b><p>내향 · 감각 · 감정 · 판단<br>추가 분류: 단호(A) · 열정(H)</p></div>
+      <div class="mb-bars"><div class="mb-r"><span class="mb-l">외향성(E)<b>35.3%</b></span><span class="mb-t" role="img" aria-label="외향성 35.3%, 내향성 64.7%"><i class="rgt" style="width:64.7%"></i></span><span class="mb-rr on">내향성(I)<b>64.7%</b></span></div><div class="mb-r"><span class="mb-l on">감각(S)<b>56.3%</b></span><span class="mb-t" role="img" aria-label="감각 56.3%, 직관 43.7%"><i class="lft" style="width:56.3%"></i></span><span class="mb-rr">직관(N)<b>43.7%</b></span></div><div class="mb-r"><span class="mb-l">사고(T)<b>31.6%</b></span><span class="mb-t" role="img" aria-label="사고 31.6%, 감정 68.4%"><i class="rgt" style="width:68.4%"></i></span><span class="mb-rr on">감정(F)<b>68.4%</b></span></div><div class="mb-r"><span class="mb-l on">판단(J)<b>54%</b></span><span class="mb-t" role="img" aria-label="판단 54%, 인식 46%"><i class="lft" style="width:54%"></i></span><span class="mb-rr">인식(P)<b>46%</b></span></div><p class="mb-sub">추가 분류</p><div class="mb-r"><span class="mb-l">신중(O)<b>46.6%</b></span><span class="mb-t" role="img" aria-label="신중 46.6%, 단호 53.4%"><i class="rgt" style="width:53.4%"></i></span><span class="mb-rr on">단호(A)<b>53.4%</b></span></div><div class="mb-r"><span class="mb-l">냉정(C)<b>30.7%</b></span><span class="mb-t" role="img" aria-label="냉정 30.7%, 열정 69.3%"><i class="rgt" style="width:69.3%"></i></span><span class="mb-rr on">열정(H)<b>69.3%</b></span></div></div>
     </div>
   </div>
   <div class="blk reveal">
+    <h3>나의 성격과 강점</h3>
+    <div class="g3"><div class="card str"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4"/><path d="M6 4h11l-2 4 2 4H6"/></svg><h4>책임감과 꾸준함</h4><p>맡은 역할을 책임감 있게 수행하고, 필요한 내용을 꾸준히 배우려 한다.</p><dl class="ev2"><div><dt>검사</dt><dd>책임감과 성실함 — 목표를 마칠 때까지 꾸준히 노력하는 경향</dd></div><div><dt>경험</dt><dd>호남IS워크숍에서 처음으로 팀장을 맡아 기획과 발표를 담당하고, 의견과 역할을 조율했다.</dd></div></dl></div><div class="card str"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h4>꼼꼼함</h4><p>데이터와 문서를 체계적으로 정리하고, 부족하거나 잘못된 부분을 점검한다.</p><dl class="ev2"><div><dt>검사</dt><dd>꼼꼼함과 체계성 — 세부 사항을 살피고 일을 순서에 맞게 정리하는 경향</dd></div><div><dt>경험</dt><dd>도시소음 프로젝트에서 공개 데이터의 형식을 통합하고 결측치·이상치를 처리했다.</dd></div></dl></div><div class="card str"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><circle cx="16" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 14.5c.6-.3 1.3-.5 2-.5 2.8 0 5 2.2 5 5"/></svg><h4>배려와 성찰</h4><p>다른 사람의 관점을 받아들이고 대상에 맞게 소통하며, 나의 생각과 접근 방식을 돌아본다.</p><dl class="ev2"><div><dt>검사</dt><dd>배려와 협업 — 다른 사람의 필요와 감정을 고려하는 경향 (감정 F 68.4%)</dd></div><div><dt>경험</dt><dd>초등학생의 눈높이에 맞춰 참여형 수업을 진행하고, 학생 의견을 다음 차시에 반영했다.</dd></div></dl></div></div>
+  </div>
+  <div class="blk reveal">
+    <h3>보완점과 실천</h3>
+    <ul class="wk"><li><h4>세부에 치우침</h4><dl class="ev2"><div><dt>경험</dt><dd>피자 프로젝트에서 모든 문제를 처음부터 직접 해결하려다, 중요한 문제에 먼저 집중해야 할 때가 있다는 점을 느꼈다.</dd></div><div><dt>실천</dt><dd>전체 목표와 마감을 먼저 확인하고, 세부 점검에 쓸 시간을 정한다.</dd></div></dl></li><li><h4>익숙한 방식 고수</h4><dl class="ev2"><div><dt>경험</dt><dd>혼자 해결하려던 공부 방식을 바꿔 도움을 요청한 뒤 학습 효율이 좋아졌다.</dd></div><div><dt>실천</dt><dd>작은 범위에서 새로운 방법을 시도하고, 결과를 기존 방식과 비교한다.</dd></div></dl></li></ul>
+  </div>
+  <div class="blk reveal">
     <h3>나의 핵심 가치</h3>
-    <div class="card" style="border-left:6px solid var(--hl)">
-      <h4 class="hl" style="font-size:20px;margin-bottom:8px">배운 것을 실제로 활용하고, 그 영향까지 생각하는 것.</h4>
-      <p>새로운 일에 도전하며 꾸준히 배우고, 배운 내용을 실제 문제에 적용하는 과정을 중요하게 생각한다. 이 과정에서 나의 선택과 행동이 타인과 사회에 미치는 영향을 살피고, 윤리적으로 올바른 방향인지 함께 고민하고자 한다.</p>
+    <div class="card val">
+      <h4 class="hl">배운 것을 실제로 활용하고, 그 영향까지 생각하는 것.</h4>
+      <p>인공지능과 윤리 과목을 들으며, 전공에서 기술적인 지식을 배우는 것만큼 그 기술을 어떻게 활용하고 어떤 영향을 미치는지 생각하는 일도 중요하다는 점을 깨달았다. 이 경험에서 지금의 핵심 가치를 갖게 되었다.</p><p>새로운 일에 도전하며 꾸준히 배우고, 배운 내용을 실제 문제에 적용하는 과정을 중요하게 생각한다. 이 과정에서 나의 선택과 행동이 타인과 사회에 미치는 영향을 살피고, 윤리적으로 올바른 방향인지 함께 고민하고자 한다.</p>
     </div>
   </div>
 </section>
@@ -240,13 +247,13 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 .steps::before{content:"";position:absolute;left:14px;right:14px;top:14px;height:6px;border-radius:3px;background:var(--ln);opacity:.85}
 .steps>div{position:relative;padding:44px 18px 0 0}
 .steps>div::before{content:"";position:absolute;left:4px;top:4px;width:26px;height:26px;border-radius:50%;background:#eef1f4;border:5px solid var(--ln);box-sizing:border-box}
-.steps .y{font-weight:800;font-size:18px;color:var(--hl)}.steps .y small{font-size:13px;color:var(--sub);font-weight:500;margin-left:6px}
-.steps p{font-size:15px;color:var(--sub);margin:6px 0 0}
+.steps .y{font-weight:800;font-size:19px;color:var(--hl)}.steps .y small{font-size:13px;color:var(--sub);font-weight:500;margin-left:6px}
+.steps p{font-size:14.5px;color:var(--sub);margin:6px 0 0}
 @media(max-width:767px){.steps{grid-template-columns:minmax(0,1fr)}.steps::before{left:14px;right:auto;top:14px;bottom:14px;width:6px;height:auto}.steps>div{padding:0 0 22px 46px}}
 .ls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 @media(max-width:767px){.ls{grid-template-columns:minmax(0,1fr)}}
 .ls .card h4{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
-.ls .card h4 small{font-size:12.5px;color:var(--sub);font-weight:500}
+.ls .card h4 small{font-size:13px;color:var(--sub);font-weight:500}
 .res{font-size:22px;font-weight:800;color:var(--hl);margin:6px 0 2px}
 .bars{display:grid;gap:9px;margin-top:10px;font-size:14.5px}
 .bars .r{display:grid;grid-template-columns:86px minmax(0,1fr) 30px;align-items:center;gap:10px}
@@ -257,31 +264,29 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 <section class="ch" id="college" data-n="2">
   <h2 tabindex="-1">대학생활과 학습의 변화</h2>
   <div class="blk reveal">
-    <h3>학년별 핵심 과목과 역량</h3>
-    <table class="tbl">
-      <thead><tr><th>학년</th><th>핵심 과목</th><th>기른 핵심 역량</th></tr></thead>
-      <tbody>
-        <tr><td>1학년 · 2022</td><td data-l="핵심 과목">일반수학, 프로그래밍</td><td data-l="기른 핵심 역량">수학과 프로그래밍 등 전공학습의 기초</td></tr>
-        <tr><td>2학년 · 2025</td><td data-l="핵심 과목">수학, 데이터와 인공지능 기초</td><td data-l="기른 핵심 역량">데이터·인공지능의 기초 지식과 원리·개념 이해</td></tr>
-        <tr><td>3학년 · 2026</td><td data-l="핵심 과목">딥러닝, 컴퓨터 비전, 인공지능 윤리</td><td data-l="기른 핵심 역량">인공지능의 핵심 원리 이해, 프로젝트 적용 경험, 윤리적 문제에 대한 이해</td></tr>
-      </tbody>
-    </table>
+    <h3>학년별 핵심 과목과 배운 내용</h3>
+    <p class="muted crs-src">학교 성적 조회의 수강 이력(2022~2026년 1학기)에서 핵심 과목을 골랐다. 2026년 2학기 과목은 수강 중이다.</p>
+    <div class="yrs">
+      <div class="yr"><div class="yr-h"><span class="yr-dot" aria-hidden="true"></span><b>2022</b><span class="yr-g">1학년</span><span class="yr-c">수학과 프로그래밍 등 전공학습의 기초</span></div><div class="crs-g"><article class="crs"><h4>정보통계학및실습</h4><p class="crs-m">1학기 · 기초교양</p><p class="crs-t">기술통계와 확률분포, 추정·검정의 기초를 배우고, 실습으로 데이터를 요약하고 해석했다.</p></article><article class="crs"><h4>프로그래밍언어및실습</h4><p class="crs-m">2학기 · 기초교양</p><p class="crs-t">변수·조건문·반복문·함수 등 프로그래밍의 기본 문법과, 문제를 코드로 옮기는 방법을 익혔다.</p></article><article class="crs"><h4>파이썬을활용한자료구조</h4><p class="crs-m">2학기 · 기초교양</p><p class="crs-t">리스트·스택·큐·트리 같은 자료구조의 원리를 배우고 Python으로 직접 구현했다.</p></article></div></div>
+      <div class="yr c2"><div class="yr-h"><span class="yr-dot" aria-hidden="true"></span><b>2025</b><span class="yr-g">2학년</span><span class="yr-c">데이터·인공지능의 기초 지식과 원리·개념 이해</span></div><div class="crs-g"><article class="crs"><h4>기초선형대수학</h4><p class="crs-m">1학기 · 전공선택</p><p class="crs-t">벡터·행렬 연산과 선형변환을 배워, AI 모델의 수식을 이해하는 기초를 쌓았다.</p></article><article class="crs"><h4>데이터베이스</h4><p class="crs-m">1학기 · 전공선택</p><p class="crs-t">관계형 데이터 모델과 SQL, 정규화를 배워 데이터를 저장·조회하는 원리를 익혔다.</p></article><article class="crs"><h4>인공지능</h4><p class="crs-m">2학기 · 전공선택</p><p class="crs-t">탐색과 지식 표현, 머신러닝의 기본 개념 등 인공지능의 전반적인 원리를 배웠다.</p></article><article class="crs"><h4>데이터과학</h4><p class="crs-m">2학기 · 전공선택</p><p class="crs-t">데이터의 수집·전처리·시각화·분석으로 이어지는 과정을 배웠다.</p></article></div></div>
+      <div class="yr"><div class="yr-h"><span class="yr-dot" aria-hidden="true"></span><b>2026</b><span class="yr-g">3학년</span><span class="yr-c">인공지능의 핵심 원리 이해, 프로젝트 적용 경험, 윤리적 문제에 대한 이해</span></div><div class="crs-g"><article class="crs"><h4>기계학습</h4><p class="crs-m">1학기 · 전공선택</p><p class="crs-t">지도·비지도 학습의 주요 모델과 성능 평가, 과적합을 다루는 방법을 배웠다.</p></article><article class="crs"><h4>빅데이터</h4><p class="crs-m">1학기 · 전공선택</p><p class="crs-t">대용량 데이터를 저장하고 분산 처리하는 기술의 구조를 배웠다.</p></article><article class="crs"><h4>클라우드컴퓨팅</h4><p class="crs-m">1학기 · 전공선택</p><p class="crs-t">가상화와 클라우드 서비스 모델, 원격 서버를 활용하는 방식을 배웠다.</p></article><article class="crs now"><h4>딥러닝</h4><p class="crs-m">2학기 · 수강 중</p><p class="crs-t">행렬 미분과 역전파 등 신경망의 수학적 원리, 손실함수, CNN과 ResNet의 구조를 공부하고 있다.</p></article><article class="crs now"><h4>컴퓨터비전</h4><p class="crs-m">2학기 · 수강 중</p><p class="crs-t">이미지 처리와 CNN 기반 영상 인식을 배우고 있다.</p><p class="crs-x"><b>과제</b>Fruits-360 과일 분류 CNN이 흑백·채도 변화에 약한 문제를 확인하고, 강건성을 높이는 실험을 설계했다.</p></article><article class="crs now"><h4>인공지능 윤리</h4><p class="crs-m">2학기 · 수강 중</p><p class="crs-t">AI의 공정성·책임성 등 윤리적 쟁점을 다룬다.</p><p class="crs-x"><b>과제</b>"의료 AI의 잘못된 진단으로 발생한 피해는 누가 책임져야 하는가"를 주제로 책임성 문제를 발표했다.</p></article></div></div>
+    </div>
   </div>
   <div class="blk reveal">
     <h3>학습 과정과 계획의 변화</h3>
     <div class="steps">
-      <div><div class="y">1학년<small>기초 다지기</small></div><p>이론과 간단한 실습으로 기초를 다졌다. 수학이 부족하다고 느껴 이후 관련 강의를 더 열심히 공부했다.</p></div>
-      <div><div class="y">2학년<small>도움 요청하기</small></div><p>원리와 개념 이해에 집중했다. 혼자 해결하려다 시간을 낭비한 뒤, 주변에 적극적으로 도움을 요청했다.</p></div>
-      <div><div class="y">3학년<small>실제로 적용하기</small></div><p>ICT 빌드업 캠프에서 한 학기 동안 팀 프로젝트를 하며 멘토링으로 실무와의 간극을 파악하고 줄이려 했다.</p></div>
+      <div><div class="y">1학년<small>기초 다지기</small></div><p>일반수학과 정보통계학, 프로그래밍언어·자료구조 실습으로 전공의 기초를 다졌다. 이 과정에서 수학이 부족하다고 느껴, 이후 기초선형대수학 등 수학 관련 강의를 더 열심히 공부했다.</p></div>
+      <div><div class="y">2학년<small>도움 요청하기</small></div><p>데이터베이스·인공지능·데이터과학 수업에서 데이터와 AI의 원리와 개념을 이해하는 데 집중했다. 어려운 부분은 영상 자료를 찾아보며 공부했지만, 혼자 해결하려다 시간을 낭비한 뒤로는 주변에 적극적으로 도움을 요청했다.</p></div>
+      <div><div class="y">3학년<small>실제로 적용하기</small></div><p>기계학습·빅데이터·클라우드컴퓨팅에서 배운 내용을 ICT 빌드업 캠프 팀 프로젝트에 적용하며, 멘토링으로 실무와의 간극을 파악하고 줄이려 했다. 2학기에는 컴퓨터비전 과제에서 CNN 실험을 직접 설계하고 있다.</p></div>
     </div>
-    <div class="g2" style="margin-top:20px">
+    <div class="g2 mt20">
       <div class="card good"><span class="k">잘한 점</span><p>기초를 보완하고 학습의 효율을 높이며 실제 적용까지 시도했다.</p></div>
       <div class="card fix"><span class="k">보완할 점</span><p>프로젝트에서 드러난 지식의 빈틈은 계속 보완할 필요가 있다.</p></div>
     </div>
   </div>
   <div class="blk reveal">
     <h3>학습스타일 진단 결과</h3>
-    <p class="muted" style="font-size:14.5px">강의자료의 학습스타일 자기진단 설문 4가지 (2026.12.04)</p>
+    <p class="muted src">강의자료의 학습스타일 자기진단 설문 4가지 (2026.12.04)</p>
     <div class="ls">
       <div class="card"><h4>① 적극성에 따른 학습스타일</h4><div class="res">능동적인 학습자</div></div>
       <div class="card"><h4>④ 활동형·성찰형 학습스타일</h4><div class="res">성찰적인 학습자</div></div>
@@ -314,42 +319,106 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 <section class="ch" id="skills" data-n="3">
   <h2 tabindex="-1">현재 나의 역량</h2>
   <div class="blk reveal">
-    <h3>경험을 바탕으로 살펴본 현재 역량</h3>
-    <div class="skg"><div class="sk-g" style="--c:var(--ln)"><p class="sk-t"><span class="dot"></span>데이터·AI</p><div class="sk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><div><h4>데이터 수집·처리</h4><p>공개 데이터를 수집하고, Python·pandas로 형식 통합과 이상치·결측치 처리를 데이터 특성에 맞게 수행한다.</p></div></div><div class="sk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M8 7.5l2.3 3.3M8 16.5l2.3-3.3M14 12h2"/></svg><div><h4>AI 모델 개발·개선</h4><p>기초적인 모델과 검증 방식을 설계하고, 성능 평가 결과를 바탕으로 수정·보완한다.</p></div></div></div><div class="sk-g" style="--c:var(--ln2)"><p class="sk-t"><span class="dot"></span>도구·환경</p><div class="sk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><div><h4>기기·개발환경 활용</h4><p>피지컬 AI 기기의 기본 조작, SBC·ESP32의 간단한 활용, SSH 원격 접속과 Ubuntu 환경 활용이 가능하다.</p></div></div><div class="sk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg><div><h4>학습·AI 도구 활용</h4><p>AI로 개인 NAS·웹 대시보드·간단한 프로그램을 만들고, 목적과 조건을 지정한 프롬프트를 작성한다.</p></div></div></div><div class="sk-g" style="--c:var(--ln3)"><p class="sk-t"><span class="dot"></span>일하는 방식</p><div class="sk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/><path d="M9 12l2 2 4-4"/></svg><div><h4>문제 점검·개선</h4><p>멘토링과 지도교수님의 피드백을 수용해 접근 방식을 재점검하고, 문제 정의와 해결 방향을 조정한다.</p></div></div><div class="sk"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><div><h4>협업·문서화</h4><p>팀 프로젝트의 기획을 보조하고, 회의 내용과 진행 사항을 문서로 정리한다.</p></div></div></div></div>
-    <div class="langs"><span class="muted">사용 언어</span><span class="tag main">Python · 주력</span><span class="tag">Java, C · 기초</span></div>
+    <h3>나의 역량</h3>
+    
+    <div class="skg"><div class="sk-g" style="--c:var(--ln)"><p class="sk-t"><span class="dot"></span>데이터·AI</p><div class="sk-row"><article class="sk"><div class="sk-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><h4>데이터 수집·처리</h4></div><p class="sk-d">공개 데이터를 수집하고, Python·pandas로 형식 통합과 이상치·결측치 처리를 데이터 특성에 맞게 수행한다.</p><dl class="se"><div class="ok"><dt>할 수 있는 것</dt><dd>프로젝트에서 데이터 형식 통합과 이상치·결측치 처리를 직접 맡아 수행할 수 있다.</dd></div><div class="ng"><dt>보완할 점</dt><dd>데이터의 품질과 한계를 판단하고 목적에 맞게 보완하는 능력은 아직 부족하다.</dd></div></dl></article><article class="sk"><div class="sk-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><path d="M8 7.5l2.3 3.3M8 16.5l2.3-3.3M14 12h2"/></svg><h4>AI 모델 개발·개선</h4></div><p class="sk-d">기초적인 모델과 검증 방식을 설계하고, 성능 평가 결과를 바탕으로 수정·보완한다.</p><dl class="se"><div class="ok"><dt>할 수 있는 것</dt><dd>기초적인 모델을 설계하고, 검증 결과를 보고 수정·보완할 수 있다.</dd></div><div class="ng"><dt>보완할 점</dt><dd>성능을 높이고 정확하게 검증하는 데에는 지식의 한계가 있다.</dd></div></dl></article></div></div><div class="sk-g" style="--c:var(--ln2)"><p class="sk-t"><span class="dot"></span>도구·환경</p><div class="sk-row"><article class="sk"><div class="sk-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="1.5"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><h4>기기·개발환경 활용</h4></div><p class="sk-d">피지컬 AI 기기의 기본 조작, SBC·ESP32의 간단한 활용, SSH 원격 접속과 Ubuntu 환경 활용이 가능하다.</p><dl class="se"><div class="ok"><dt>할 수 있는 것</dt><dd>SSH로 원격 GPU 서버에 접속해 Ubuntu 개발 환경을 직접 준비할 수 있다.</dd></div><div class="ng"><dt>보완할 점</dt><dd>피지컬 AI와 Isaac Sim은 아직 익히는 단계이고, 전체 공정의 시뮬레이션 검증은 해 보지 못했다.</dd></div></dl></article><article class="sk"><div class="sk-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M18 16l.8 2.2L21 19l-2.2.8L18 22l-.8-2.2L15 19l2.2-.8z"/></svg><h4>학습·AI 도구 활용</h4></div><p class="sk-d">AI로 개인 NAS·웹 대시보드·간단한 프로그램을 만들고, 목적과 조건을 지정한 프롬프트를 작성한다.</p><dl class="se"><div class="ok"><dt>할 수 있는 것</dt><dd>목적과 조건을 정해 AI에게 요청하고, 그 결과물을 실제 작업에 활용할 수 있다.</dd></div><div class="ng"><dt>보완할 점</dt><dd>새로 배운 기술을 꾸준한 실천과 결과물로 이어가는 점은 더 보완하고 싶다.</dd></div></dl></article></div></div><div class="sk-g" style="--c:var(--ln3)"><p class="sk-t"><span class="dot"></span>일하는 방식</p><div class="sk-row"><article class="sk"><div class="sk-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v4h-4"/><path d="M9 12l2 2 4-4"/></svg><h4>문제 점검·개선</h4></div><p class="sk-d">멘토링과 지도교수님의 피드백을 수용해 접근 방식을 재점검하고, 문제 정의와 해결 방향을 조정한다.</p><dl class="se"><div class="ok"><dt>할 수 있는 것</dt><dd>부족한 부분을 인정하고, 피드백을 받아들여 접근 방식을 수정할 수 있다.</dd></div><div class="ng"><dt>보완할 점</dt><dd>혼자 해결하려다 시간을 쓰는 경우가 있어, 도움을 더 일찍 구하고 중요한 문제에 먼저 집중해야 한다.</dd></div></dl></article><article class="sk"><div class="sk-h"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg><h4>협업·문서화</h4></div><p class="sk-d">팀 프로젝트의 기획을 보조하고, 회의 내용과 진행 사항을 문서로 정리한다.</p><dl class="se"><div class="ok"><dt>할 수 있는 것</dt><dd>회의 내용과 진행 사항을 문서로 정리할 수 있고, 팀장으로 기획과 발표를 맡아 본 경험이 있다.</dd></div><div class="ng"><dt>보완할 점</dt><dd>의견이 충돌할 때 팀원들의 의견을 조율하는 일은 아직 어렵다.</dd></div></dl></article></div></div></div>
   </div>
   <div class="blk reveal">
-    <h3>역량 자기평가와 개발 과제</h3>
-    <ol class="grow"><li class="gr"><h4>데이터 처리·분석</h4><div class="gr-r"><div class="gr-s now"><span class="k">지금</span><p>공개 데이터를 수집하고 Python으로 전처리해 분석에 활용함.</p></div><div class="gr-l" aria-hidden="true"></div><div class="gr-s nxt"><span class="k">다음 역</span><p>데이터의 질과 양, 특성과 한계를 파악하고 분석 목적에 맞게 보완하는 능력</p></div></div></li><li class="gr"><h4>AI 모델 설계·검증</h4><div class="gr-r"><div class="gr-s now"><span class="k">지금</span><p>기초적인 모델을 설계하고 검증 결과로 수정·보완할 수 있으나, 성능을 높이고 정확하게 검증하는 데 지식의 한계가 있음.</p></div><div class="gr-l" aria-hidden="true"></div><div class="gr-s nxt"><span class="k">다음 역</span><p>모델 설계와 성능 개선 방법, 검증 방식에 대한 이해와 활용 능력</p></div></div></li></ol>
+    <h3>우선 개발 과제</h3>
+    <ol class="grow"><li class="gr"><h4>데이터 처리·분석</h4><div class="gr-r"><div class="gr-s now"><span class="k">지금</span><p>데이터 수집·처리 역량</p></div><div class="gr-l" aria-hidden="true"></div><div class="gr-s nxt"><span class="k">다음 역</span><p>데이터의 질과 양, 특성과 한계를 파악하고 분석 목적에 맞게 보완하는 능력</p></div></div></li><li class="gr"><h4>AI 모델 설계·검증</h4><div class="gr-r"><div class="gr-s now"><span class="k">지금</span><p>AI 모델 개발·개선 역량</p></div><div class="gr-l" aria-hidden="true"></div><div class="gr-s nxt"><span class="k">다음 역</span><p>모델 설계와 성능 개선 방법, 검증 방식에 대한 이해와 활용 능력</p></div></div></li></ol>
   </div>
 </section>
 <style>
-.skg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media(max-width:767px){.skg{grid-template-columns:minmax(0,1fr)}}
-.sk-g{background:var(--soft);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:12px;padding:16px 18px 6px}
-.sk-t{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:800;color:var(--c);margin:0 0 6px}
+.crs-src{font-size:14.5px;margin:-4px 0 18px}
+.yrs{position:relative;display:grid;gap:30px;padding-left:28px}
+.yrs::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:5px;border-radius:3px;background:var(--ln)}
+.yr-h{position:relative;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;margin-bottom:12px}
+.yr-dot{position:absolute;left:-28px;top:4px;width:19px;height:19px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 5px var(--ln)}
+.yr-h b{font-size:19px;font-weight:800}
+.yr-g{font-size:14.5px;font-weight:700;color:var(--ln)}
+.yr-c{font-size:14.5px;color:var(--sub);flex-basis:100%}
+.crs-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.yr.c2 .crs-g{grid-template-columns:repeat(2,minmax(0,1fr))}
+.crs{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.crs h4{font-size:16px;font-weight:800;margin:0}
+.crs-m{font-size:13px;color:var(--sub);margin:2px 0 8px}
+.crs.now .crs-m{color:var(--ln2);font-weight:700}
+.crs-t{font-size:14.5px;line-height:1.7;margin:0}
+.crs-x{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.65}
+.crs-x b{color:var(--hl);margin-right:8px;font-weight:800}
+@media(max-width:767px){.yrs{padding-left:24px}.yr-dot{left:-24px}.crs-g,.yr.c2 .crs-g{grid-template-columns:minmax(0,1fr)}}
+.mb-src{font-size:14.5px;margin:-4px 0 14px}
+.mb{display:grid;grid-template-columns:220px minmax(0,1fr);gap:18px;align-items:stretch}
+.mb-res{background:var(--hl-bg);border:1px solid #2c3d5e;border-radius:12px;padding:20px 22px;display:flex;flex-direction:column;justify-content:center}
+.mb-res .k{font-size:13px;color:var(--sub)}
+.mb-res b{font-size:32px;font-weight:800;color:var(--hl);letter-spacing:.01em;margin:2px 0 8px}
+.mb-res p{margin:0;font-size:14.5px;color:var(--sub);line-height:1.6}
+.mb-bars{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:16px 20px;display:grid;gap:9px}
+.mb-r{display:grid;grid-template-columns:118px minmax(0,1fr) 118px;align-items:center;gap:12px;font-size:14.5px}
+.mb-l,.mb-rr{color:var(--sub);display:flex;gap:6px;align-items:baseline}
+.mb-rr{justify-content:flex-end}
+.mb-l b,.mb-rr b{font-weight:600;font-variant-numeric:tabular-nums}
+.mb-l.on,.mb-rr.on{color:var(--ink);font-weight:800}
+.mb-l.on b,.mb-rr.on b{color:var(--hl);font-weight:800}
+.mb-t{position:relative;height:10px;border-radius:5px;background:#353c47}
+.mb-t::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;background:#6b7380}
+.mb-t i{position:absolute;top:0;bottom:0;background:var(--hl);border-radius:5px}
+.mb-t i.lft{left:0}.mb-t i.rgt{right:0}
+.mb-sub{margin:4px 0 -2px;font-size:13px;color:var(--sub);padding-top:8px;border-top:1px solid var(--line)}
+.mb-note{margin:12px 0 0;font-size:13px;color:var(--sub)}
+.ev2{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--line);display:grid;gap:8px}
+.ev2>div{display:grid;grid-template-columns:36px minmax(0,1fr);gap:8px;align-items:baseline}
+.ev2 dt{font-size:13px;font-weight:800;color:var(--ln)}
+.ev2 dd{margin:0;font-size:14.5px;line-height:1.65;color:var(--sub)}
+.wk{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.wk li{background:var(--soft);border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:12px;padding:16px 20px}
+.wk h4{margin:0;font-size:16px;font-weight:800;color:var(--warn)}
+.wk .ev2 dt{color:var(--warn)}
+@media(max-width:767px){.mb{grid-template-columns:minmax(0,1fr)}.mb-r{grid-template-columns:94px minmax(0,1fr) 94px;gap:8px;font-size:13px}.mb-l,.mb-rr{flex-direction:column;gap:0}.mb-rr{align-items:flex-end}.wk{grid-template-columns:minmax(0,1fr)}.prof dl{grid-template-columns:minmax(0,1fr)}}
+.card.val{border-left:5px solid var(--hl)}
+.card.val h4{font-size:19px;margin-bottom:8px}
+.card.val p+p{margin-top:8px}
+.card.intern{margin-bottom:16px;border-left:5px solid var(--ln)}
+.note.now{border-left-color:var(--ln);background:var(--ln-bg)}.note.now b{color:var(--ln)}
+.muted.src{font-size:14.5px}
+.ink{color:var(--ink)!important}
+.mt8{margin-top:8px}.mt20{margin-top:20px}.mb10{margin-bottom:10px}
+.g2.sheets{gap:10px}
+.blk>ul.dot li,.card.val p,.card.intern p,.prof>p,.blk>p.muted{max-width:44em}
+.sk-lead{margin:0 0 18px;color:var(--sub);font-size:14.5px}
+.skg{display:grid;gap:26px}
+.sk-t{display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:800;color:var(--c);margin:0 0 10px}
 .sk-t .dot{width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3.5px var(--c)}
-.sk{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
-.sk-t+.sk{border-top:0}
-.sk .ic{width:40px;height:40px;padding:8px;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,transparent);fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sk h4{font-size:16px;font-weight:800;margin:0 0 4px}
-.sk p{font-size:14.5px;color:var(--sub);margin:0;line-height:1.7}
-.langs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:18px}
-.langs .muted{font-size:14px;margin-right:4px}
+.sk-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:767px){.sk-row{grid-template-columns:minmax(0,1fr)}}
+.sk{display:flex;flex-direction:column;background:var(--soft);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:18px 20px}
+.sk-h{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.sk .ic{width:38px;height:38px;flex:none;padding:8px;border-radius:10px;background:color-mix(in srgb,var(--c) 16%,transparent);fill:none;stroke:var(--c);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sk h4{font-size:16px;font-weight:800;margin:0}
+.sk-d{font-size:14.5px;color:var(--sub);margin:0 0 14px;line-height:1.7}
+.se{margin:0;display:grid;gap:10px;padding-top:14px;border-top:1px solid var(--line);flex:1;align-content:start}
+.se>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:baseline}
+.se dt{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:800;white-space:nowrap}
+.se dt::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;flex:none;transform:translateY(-1px)}
+.se .ok dt{color:var(--hl)}.se .ng dt{color:var(--warn)}
+.se dd{margin:0;font-size:14.5px;line-height:1.65}
+@media(max-width:767px){.se>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+.langs{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 22px}
+.langs .muted{font-size:14.5px;margin-right:4px}
 .tag.main{background:var(--ln);color:var(--lnd);border-color:var(--ln)}
 .gr-hint{display:flex;align-items:center;gap:8px}
 .gr-hint .sw{width:12px;height:12px;border-radius:50%;background:var(--bg);margin-left:6px}
 .sw.now{box-shadow:inset 0 0 0 3.5px var(--ln)}.sw.nxt{box-shadow:inset 0 0 0 3.5px var(--warn)}
 .grow{list-style:none;padding:0;margin:0;display:grid;gap:26px}
 .gr{padding:0}
-.gr h4{font-size:16.5px;font-weight:800;margin:0 0 10px}
+.gr h4{font-size:16px;font-weight:800;margin:0 0 10px}
 .gr-r{display:grid;grid-template-columns:minmax(0,1fr) 72px minmax(0,1fr);align-items:stretch}
 .gr-s{border-radius:10px;padding:12px 14px;position:relative}
 .gr-s .k{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:800;margin-bottom:4px}
 .gr-s .k::before{content:"";width:11px;height:11px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 3px currentColor}
 .gr-s p{margin:0;font-size:14.5px;line-height:1.7}
-.now{background:#15241c;border:1px solid #234a33}.now .k{color:var(--ln)}
-.nxt{background:#271e15;border:1px solid #5a3d22}.nxt .k{color:var(--warn)}
+.now{background:var(--ln-bg);border:1px solid #234a33}.now .k{color:var(--ln)}
+.nxt{background:var(--warn-bg);border:1px solid #5a3d22}.nxt .k{color:var(--warn)}
 .gr-l{align-self:center;height:6px;margin:0 -2px;border-radius:3px;background:linear-gradient(90deg,var(--ln),var(--warn))}
 @media(max-width:767px){.gr-r{grid-template-columns:minmax(0,1fr)}.gr-l{width:6px;height:22px;margin:-2px 0 -2px 20px;background:linear-gradient(180deg,var(--ln),var(--warn))}}
 </style>
@@ -367,7 +436,7 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 .ov.one{grid-template-columns:minmax(0,1fr);max-width:820px}
 .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
 @media(max-width:767px){.cols{grid-template-columns:minmax(0,1fr)}}
-.cols .card h4{font-size:15px;color:var(--hl);margin-bottom:10px}
+.cols .card h4{font-size:14.5px;color:var(--hl);margin-bottom:10px}
 .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0 0}
 .flow span{background:var(--soft2);border-radius:8px;padding:6px 12px;font-size:14.5px;font-weight:600}
 .flow i{color:var(--ln);font-style:normal;font-weight:800}
@@ -379,7 +448,7 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 <section class="ch" id="work" data-n="4">
   <h2 tabindex="-1">주요 활동과 경험</h2>
   <div class="road subroad" id="actroad" style="--c:var(--ln3);--cp:#cde9ae;--cw:#46692a">
-    <p class="hint"><span class="lbadge">활동 노선</span>역을 누르면 그 활동으로 바뀝니다</p>
+    <p class="hint"><span class="lbadge">활동 노선</span>역을 누르면 그 활동을 볼 수 있습니다</p>
   </div>
 
   <article class="act" id="act1" role="tabpanel">
@@ -480,16 +549,16 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
         <p>초등학생이 AI의 기본 원리를 이해하고 올바르게 활용할 수 있도록 하는 교육에 참여하고 있다. AI를 직접 활용해 보는 활동과 함께, AI의 답변과 표현을 어떻게 받아들이고 판단해야 하는지도 다룬다.</p>
         <p>학생용 PC와 모니터·프로젝터가 없는 환경을 고려해 질문과 토론, 활동지 작성, 멘토의 시연을 중심으로 수업을 계획했다.</p>
       </div>
-      <div class="g2 sheets" style="gap:10px">
+      <div class="g2 sheets">
         <figure><img class="shot" src="assets/sheet-trolley.webp" alt="트롤리 딜레마 학습지" width="708" height="1000"><figcaption>1차시 트롤리 딜레마 학습지</figcaption></figure>
         <figure><img class="shot" src="assets/sheet-character.webp" alt="나만의 AI 캐릭터 만들기 활동지" width="708" height="1000"><figcaption>2차시 AI 캐릭터 만들기 활동지</figcaption></figure>
       </div>
     </div>
     <div class="cols">
-      <div class="card"><h4>1차시 · 완료</h4><p style="color:var(--ink)">인공지능의 이해와 윤리</p><ul class="dot" style="margin-top:8px">
+      <div class="card"><h4>1차시 · 완료</h4><p class="ink">인공지능의 이해와 윤리</p><ul class="dot mt8">
         <li>일상 속 AI 사례로 기본 개념을 설명했다.</li>
         <li>트롤리 딜레마 활동지에 선택과 이유를 적고, 서로 다른 판단을 이야기했다.</li></ul></div>
-      <div class="card"><h4>2차시 · 완료</h4><p style="color:var(--ink)">AI 캐릭터챗의 원리와 올바른 활용</p><ul class="dot" style="margin-top:8px">
+      <div class="card"><h4>2차시 · 완료</h4><p class="ink">AI 캐릭터챗의 원리와 올바른 활용</p><ul class="dot mt8">
         <li>1차시 활동지에 나온 학생들의 관심을 참고해 주제를 정했다.</li>
         <li>캐릭터의 성격·말투와 예시 대화를 작성하고, 문장 생성 게임과 AI 시연으로 대화 원리를 다뤘다.</li>
         <li>실제 멘토와 AI 멘토를 비교하며 AI의 감정 표현과 사람의 감정·관계를 구분해 보았다.</li></ul></div>
@@ -498,22 +567,24 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
         <li>AI 윤리에 대한 학생들의 생각을 들으며 다른 관점에서 다시 생각해 보았다.</li>
         <li>교육자는 대상에 맞는 전달 방식을 선택해야 한다는 점을 체감했다.</li></ul></div>
     </div>
-    <p class="note" style="border-left-color:var(--ln);background:#18241e"><b style="color:var(--ln)">현재</b> 1·2차시를 마쳤고, 학생들의 의견을 반영해 이후 차시를 준비하고 있다.</p>
+    <p class="note now"><b>현재</b> 1·2차시를 마쳤고, 학생들의 의견을 반영해 이후 차시를 준비하고 있다.</p>
   </article>
 </section>
 
 <style>
-.goalrow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px}
-@media(max-width:767px){.goalrow{grid-template-columns:minmax(0,1fr)}}
-.target{background:linear-gradient(135deg,#1a2335,var(--soft) 70%);border:1px solid #2c3d5e}
+.target{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:28px;align-items:center;padding:24px 28px;margin-bottom:16px}
+.tg-t p{color:var(--ink);opacity:.85}
+.pipe{display:block;width:100%;height:auto;max-width:440px;margin-left:auto}
+.vals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:767px){.target{grid-template-columns:minmax(0,1fr);gap:16px;padding:20px}.pipe{margin:0 auto}.vals{grid-template-columns:minmax(0,1fr)}.pipe .pm text{font-size:22px}.pipe .ps text{font-size:16px}}
+.target{background:linear-gradient(135deg,var(--hl-bg),var(--soft) 70%);border:1px solid #2c3d5e}
 .target .job{font-size:clamp(26px,3.4vw,36px);font-weight:800;color:var(--hl);margin:4px 0 8px;line-height:1.15}
-.vals{display:grid;gap:12px}
 .prio{display:grid;gap:10px}
 .prio .r{display:grid;grid-template-columns:52px minmax(0,1fr) minmax(0,1.2fr) minmax(0,1.4fr);gap:16px;align-items:start;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
 .prio .n{width:38px;height:38px;border-radius:50%;background:#eef1f4;color:#16191e;border:5px solid var(--ln);display:grid;place-items:center;font-weight:800}
 .prio .t{font-weight:800;padding-top:6px;color:var(--hl)}
-.prio .c{font-size:14.5px;color:var(--sub)}.prio .c b{display:block;font-size:12.5px;font-weight:600;color:var(--sub);opacity:.8}
-@media(max-width:767px){.prio .r{grid-template-columns:44px minmax(0,1fr)}.prio .c{grid-column:2}}
+.prio .c{font-size:14.5px;color:var(--sub)}.prio .c b{display:block;font-size:13px;font-weight:700;color:var(--sub)}
+@media(max-width:767px){.prio .r{grid-template-columns:44px minmax(0,1fr);row-gap:10px}.prio .t{padding-top:7px}.prio .c{grid-column:1/-1}}
 .stops{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:6px 0 0}
 .stops::before{content:"";position:absolute;left:12.5%;right:12.5%;top:21px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--ln) 0 33%,rgba(61,187,122,.35) 33%)}
 .stops button{position:relative;font:inherit;background:none;border:0;color:var(--sub);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;padding:6px 4px 10px;min-height:48px}
@@ -536,45 +607,49 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 .subroad .ln{stroke:var(--c)}
 .subroad .train .wn{fill:var(--cw)}
 .nx{display:flex;justify-content:flex-end;margin-top:16px}
-.nx button{font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--soft2);border:1px solid #6b7380;border-radius:999px;padding:6px 16px;cursor:pointer;min-height:44px}
+.nx button{font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--soft2);border:1px solid #6b7380;border-radius:999px;padding:6px 16px;cursor:pointer;min-height:44px}
 .nx button:hover{background:#2c323b}
 .act{display:none}.act.cur{display:block}
-.panel .cap{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--sub);margin:0 0 10px}
+.panel .cap{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--sub);margin:0 0 10px}
 .panel .cap b{color:var(--lnd);background:var(--ln2);border-radius:999px;padding:1px 10px;font-size:13px}
-.panel{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin-top:8px}
-.panel .g{font-size:18px;font-weight:800;margin:0 0 14px}
+.panel{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-top:8px}
+.panel .g{font-size:19px;font-weight:800;margin:0 0 14px}
 .panel .rows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 28px}
 @media(max-width:767px){.panel .rows{grid-template-columns:minmax(0,1fr)}}
-.panel h5{margin:0 0 2px;font-size:13px;color:var(--hl);font-weight:700}.panel p{margin:0;font-size:15px}
+.panel h5{margin:0 0 2px;font-size:13px;color:var(--hl);font-weight:700}.panel p{margin:0;font-size:14.5px}
 .panel .sub2{margin-top:14px;padding-top:12px;border-top:1px dashed #3a404a;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
 .panel .sub2 p{color:var(--sub);font-size:14.5px}
 @media(max-width:767px){.panel .sub2{grid-template-columns:minmax(0,1fr)}}
 .badge2{display:inline-flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
-.ex .card h4{display:flex;align-items:center;gap:8px}
-.ex .card h4 i{font-style:normal;white-space:nowrap;flex:none;font-size:12.5px;font-weight:800;color:var(--lnd);background:var(--ln);border-radius:6px;padding:0 7px}
+.ex .card h4{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.ex .card h4 i{font-style:normal;white-space:nowrap;flex:none;font-size:13px;font-weight:800;color:var(--lnd);background:var(--ln);border-radius:6px;padding:0 7px}
 .ex dl{margin:10px 0 0;display:grid;gap:8px}
-.ex dt{font-size:12.5px;color:var(--hl);font-weight:700}.ex dd{margin:0;font-size:14.5px;color:var(--sub)}
+.ex dt{font-size:13px;color:var(--hl);font-weight:700}.ex dd{margin:0;font-size:14.5px;color:var(--sub)}
 .loop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:4px 0 18px}
 .loop span{background:var(--soft2);border:1px solid #3a404a;border-radius:999px;padding:5px 14px;font-size:14.5px;font-weight:600}
 .loop i{font-style:normal;color:var(--ln);font-weight:800}
-.loop .back{color:var(--sub);font-size:13.5px}
+.loop .back{color:var(--sub);font-size:13px}
 </style>
 <section class="ch" id="plan" data-n="5">
   <h2 tabindex="-1">앞으로의 삶과 평생학습 계획</h2>
   <div class="blk reveal">
     <h3>진로와 삶의 방향</h3>
-    <div class="goalrow">
-      <div class="card target">
-        <span class="k">가장 희망하는 직무</span>
+    <div class="card target">
+      <div class="tg-t"><span class="k">가장 희망하는 직무</span>
         <div class="job">데이터 엔지니어</div>
-        <p>데이터 수집·전처리 경험을 통해 목적에 맞는 데이터 정리와 관리의 중요성을 느꼈다. 데이터를 안정적으로 수집·처리하고 활용할 수 있는 환경을 구축하는 역량을 기르고 싶다.</p>
-      </div>
-      <div class="vals">
-        <div class="card"><h4>지키고 싶은 가치</h4><p>윤리적인 태도를 지키고, 꾸준히 배우며 스스로를 발전시키는 삶.</p></div>
-        <div class="card"><h4>일·건강·관계의 균형</h4><p>건강을 해치지 않는 선에서 일에 집중하고, 가족과의 관계를 가장 우선에 둔다. 여가에는 새로운 분야 체험과 독서를 이어간다.</p></div>
-        <div class="card"><h4>사회에 기여하는 방식</h4><p>신뢰할 수 있는 데이터를 마련하고 AI 검증에 참여해, 사람들에게 도움이 되는 AI와 서비스를 만드는 데 기여하고 싶다.</p></div>
-      </div>
+        <p>데이터 수집·전처리 경험을 통해 목적에 맞는 데이터 정리와 관리의 중요성을 느꼈다. 데이터를 안정적으로 수집·처리하고 활용할 수 있는 환경을 구축하는 역량을 기르고 싶다.</p></div>
+      <div class="tg-v"><svg class="pipe" viewBox="0 0 440 128" role="img" aria-label="데이터 엔지니어가 다루는 흐름: 수집, 처리, 저장, 활용">
+  <line x1="40" y1="44" x2="400" y2="44" stroke="var(--hl)" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+  <g class="pm" font-size="15" font-weight="700" text-anchor="middle" fill="var(--ink)">
+    <circle cx="40" cy="44" r="13" fill="#eef1f4" stroke="var(--hl)" stroke-width="5"/><text x="40" y="92">수집</text>
+    <circle cx="160" cy="44" r="13" fill="#eef1f4" stroke="var(--hl)" stroke-width="5"/><text x="160" y="92">처리</text>
+    <circle cx="280" cy="44" r="13" fill="#eef1f4" stroke="var(--hl)" stroke-width="5"/><text x="280" y="92">저장</text>
+    <circle cx="400" cy="44" r="13" fill="#eef1f4" stroke="var(--hl)" stroke-width="5"/><text x="400" y="92">활용</text>
+  </g>
+  <g class="ps" font-size="12" text-anchor="middle" fill="var(--sub)"><text x="40" y="116">공개 데이터</text><text x="160" y="116">정제·검증</text><text x="280" y="116">데이터베이스</text><text x="400" y="116">분석·AI</text></g>
+</svg></div>
     </div>
+    <div class="vals"><div class="card"><h4>지키고 싶은 가치</h4><p>윤리적인 태도를 지키고, 꾸준히 배우며 스스로를 발전시키는 삶.</p></div><div class="card"><h4>일·건강·관계의 균형</h4><p>건강을 해치지 않는 선에서 일에 집중하고, 가족과의 관계를 가장 우선에 둔다. 여가에는 새로운 분야 체험과 독서를 이어간다.</p></div><div class="card"><h4>사회에 기여하는 방식</h4><p>신뢰할 수 있는 데이터를 마련하고 AI 검증에 참여해, 사람들에게 도움이 되는 AI와 서비스를 만드는 데 기여하고 싶다.</p></div></div>
   </div>
 
   <div class="blk reveal">
@@ -590,14 +665,14 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
   <div class="blk reveal">
     <h3>단기·중기·장기 역량 개발 계획</h3>
     <div class="road subroad" id="planroad" style="--c:var(--ln2);--cp:#a6e3da;--cw:#1a6a60">
-      <p class="hint"><span class="lbadge">계획 노선</span>역을 누르면 그 시기의 계획으로 바뀝니다</p>
+      <p class="hint"><span class="lbadge">계획 노선</span>역을 누르면 그 시기의 계획을 볼 수 있습니다</p>
     </div>
     <div class="panel" id="p0" role="tabpanel"></div>
   </div>
 
   <div class="blk reveal">
     <h3>단기 계획의 실행과 준비 활동</h3>
-    <div class="card" style="margin-bottom:16px;border-left:6px solid var(--ln)">
+    <div class="card intern">
       <div class="badge2"><span class="st run">참여자 선정 · 참여 예정</span><span class="st">세부 일정 미정</span></div>
       <h4>동계 현장실습 · AI부트캠프사업단 첨단산업 인턴십</h4>
       <p>AI·클라우드 기반 데이터 분석과 시스템 운영, 데이터센터·IT 인프라의 실제 운영을 배우고 싶다는 동기로 지원했다. 맡은 업무와 새로 알게 된 내용을 기록하고, 기존 프로젝트 경험과 비교하며 부족한 부분을 질문과 자기주도학습으로 보완하고자 한다.</p>
@@ -623,7 +698,7 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
     <div class="loop" aria-label="학습 순환"><span>부족한 부분 확인</span><i>→</i><span>필요한 학습 선택</span><i>→</i><span>정리와 실습</span><i>→</i><span>이해 점검</span><i>→</i><span>다음 학습</span><span class="back">↺ 반복</span></div>
     <div class="g3">
       <div class="card"><h4>효과적이었던 방법</h4><p>익숙한 예시와 기존 지식에 연결하고 직접 설명할 때 이해하기 쉽고 오래 기억한다. 학습을 작은 과제로 나누고, 어려운 부분은 교수님이나 동료에게 질문하고 피드백을 받는다.</p></div>
-      <div class="card"><h4>활용할 자원</h4><p style="margin-bottom:10px">졸업 후 부족한 전공지식을 보완하고 이해를 점검하는 데 쓴다.</p><span class="tag">K-MOOC 데이터·클라우드 강의</span><span class="tag">공식 문서</span><span class="tag">공개 데이터 실습</span><span class="tag">멘토·동료 피드백</span></div>
+      <div class="card"><h4>활용할 자원</h4><p class="mb10">졸업 후 부족한 전공지식을 보완하고 이해를 점검하는 데 쓴다.</p><span class="tag">K-MOOC 데이터·클라우드 강의</span><span class="tag">공식 문서</span><span class="tag">공개 데이터 실습</span><span class="tag">멘토·동료 피드백</span></div>
       <div class="card"><h4>보완하기 위해 시도할 방법</h4><ul class="dot">
         <li>필기에서 핵심과 세부 설명을 구분하고 한 줄로 요약하기</li>
         <li>코넬식 질문을 보고 노트를 가린 채 답을 떠올리는 복습</li>
@@ -637,22 +712,22 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 @media(max-width:767px){.refl{grid-template-columns:minmax(0,1fr)}}
 .refl .card{--c:var(--ln);border-top:4px solid var(--c)}
 .refl .card.warm{--c:var(--warn)}
-.refl .rh{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:15.5px;font-weight:800;color:var(--c)}
+.refl .rh{display:flex;align-items:center;gap:10px;margin:0 0 10px;font-size:16px;font-weight:800;color:var(--c)}
 .refl .card p{color:var(--ink)}
 .ticket{position:relative;margin-top:8px;border-radius:18px;background:linear-gradient(120deg,#1c2a22 0%,#1f232a 60%);border:1px solid #2b3d33;padding:28px clamp(20px,4vw,40px);overflow:hidden}
 .ticket::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;border:16px solid rgba(61,187,122,.12)}
-.ticket .tt{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub);margin-bottom:10px}
-.ticket h4{color:var(--hl);font-size:clamp(20px,2.6vw,26px);font-weight:800;margin:0 0 16px;max-width:30em}
+.ticket .tt{display:flex;align-items:center;gap:10px;font-size:14.5px;color:var(--sub);margin-bottom:10px}
+.ticket h4{color:var(--hl);font-size:clamp(20px,2.6vw,26px);font-weight:800;margin:0 0 16px;max-width:30em;text-wrap:balance;word-break:keep-all}
 .ticket ol{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:p}
 .ticket li{counter-increment:p;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;font-size:16px}
 .ticket li::before{content:counter(p);width:30px;height:30px;border-radius:50%;background:#eef1f4;color:#16191e;border:4px solid var(--ln);display:grid;place-items:center;font-weight:800;font-size:13px;box-sizing:border-box}
-.ticket .end{margin-top:18px;padding-top:14px;border-top:1px dashed #3a4a40;color:var(--sub);font-size:15px}
+.ticket .end{margin-top:18px;padding-top:14px;border-top:1px dashed #3a4a40;color:var(--sub);font-size:14.5px}
 </style>
 <section class="ch" id="reflect" data-n="6">
   <h2 tabindex="-1">종합 성찰과 다짐</h2>
   <div class="blk reveal">
     <h3>돌아보기</h3>
-    <div class="refl" style="margin-top:22px">
+    <div class="refl mt20">
       <div class="card"><p class="rh"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l2.4 5 5.4.6-4 3.7 1.1 5.3L12 16l-4.9 2.6 1.1-5.3-4-3.7 5.4-.6z"/></svg><span>잘한 선택</span></p><p>AIAD 연구실 학부연구생 활동과 팀 프로젝트 참여는 배운 내용을 적용하고 부족한 부분을 확인할 수 있었던 잘한 선택이라고 생각한다.</p></div>
       <div class="card warm"><p class="rh"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg><span>아쉬운 점</span></p><p>2학년 때부터 프로젝트에 참여했다면 부족한 점을 더 일찍 파악하고 팀 활동 경험도 더 쌓을 수 있었을 것 같다.</p></div>
       <div class="card"><p class="rh"><svg class="ic2" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span>알게 된 것</span></p><p>공부해서 아는 것과 실제 상황에 적용해 문제를 해결하는 것은 다르다. 교수님과 동료의 피드백으로 접근 방식을 다시 점검하는 경험도 중요했다.</p></div>
@@ -681,9 +756,9 @@ figcaption::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;b
 <style>
 .pager{display:none;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:26px;padding-bottom:56px;border-top:1px solid var(--line);margin-top:10px}
 .v-chap .pager{display:flex}
-.credit{padding-bottom:28px}.credit p{margin:0;font-size:12.5px;color:var(--sub);opacity:.85}
+.credit{padding-bottom:28px}.credit p{margin:0;font-size:13px;color:var(--sub);opacity:.85}
 body.v-cover{position:relative;min-height:100svh}.v-cover .credit{position:absolute;left:0;right:0;bottom:0;padding-bottom:18px}.v-chap .pager{padding-bottom:22px}
-.pager a{text-decoration:none;display:flex;flex-direction:column;min-height:56px;justify-content:center;padding:8px 18px;border-radius:14px;background:var(--soft);max-width:48%}
+.pager a{text-decoration:none;display:flex;flex-direction:column;min-height:56px;justify-content:center;padding:8px 18px;border-radius:12px;background:var(--soft);max-width:48%}
 .pager a:hover{background:var(--soft2)}
 .pager a small{color:var(--sub);font-size:13px}.pager a span{font-weight:700}
 .pager .next{margin-left:auto;text-align:right}
@@ -691,7 +766,7 @@ body.v-cover{position:relative;min-height:100svh}.v-cover .credit{position:absol
 .lb-ov{position:fixed;inset:0;background:rgba(8,10,12,.88);display:none;align-items:center;justify-content:center;padding:4vw;z-index:50;cursor:zoom-out}
 .lb-ov.open{display:flex;animation:enter .25s ease-out}
 .lb-ov img{max-width:100%;max-height:100%;border-radius:10px}
-.lb-x{position:absolute;top:14px;right:14px;font:inherit;font-size:14px;font-weight:700;color:var(--ink);background:var(--soft2);border:1px solid #6b7380;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
+.lb-x{position:absolute;top:14px;right:14px;font:inherit;font-size:14.5px;font-weight:700;color:var(--ink);background:var(--soft2);border:1px solid #6b7380;border-radius:999px;padding:8px 16px;min-height:44px;cursor:pointer}
 .lb-x:focus-visible,.zb:focus-visible{outline:2.5px solid var(--focus);outline-offset:3px}
 .zb{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:7px}
 .zb:hover .shot,.zb:focus-visible .shot{filter:none}
@@ -764,7 +839,7 @@ body.v-cover{position:relative;min-height:100svh}.v-cover .credit{position:absol
   });
   plan.select(0);
 
-  const AL=['도시소음 취약지도','피자 알프레도 FR5','보이스피싱 예방 기획','청소년 AI 교육'], AM=['도시소음 지도','FR5 작업 셀','보이스피싱 예방','청소년 AI 교육'];
+  const AL=['도시소음 취약지도','FR5 작업 셀','보이스피싱 예방','청소년 AI 교육'], AM=AL;
   const acts=[...document.querySelectorAll('article.act')];
   acts.forEach((ar,i)=>{ar.setAttribute('aria-label',AL[i]);ar.insertAdjacentHTML('beforeend','<div class="nx"><button type="button">'+(i<acts.length-1?'다음 활동: '+AL[i+1]+' →':'처음 활동으로 ↺')+'</button></div>')});
   const act=subroad(document.getElementById('actroad'),AL,AM,i=>'act'+(i+1),'주요 활동',(i,from)=>{
@@ -811,7 +886,7 @@ body.v-cover{position:relative;min-height:100svh}.v-cover .credit{position:absol
     if(i>=0&&dir)secs[i].classList.add(dir>0?'in-r':'in-l');
     if(i>=0){
       sg.querySelector('.code').textContent=secs[i].dataset.n; sg.querySelector('strong').textContent=name(secs[i]);
-      sp.style.visibility='';prev.hidden=false;if(i>0){sp.href=prev.href='#'+ids[i-1];sp.querySelector('small').textContent='이전 역';prev.querySelector('small').textContent='← 이전 역';sp.querySelector('span').textContent=prev.querySelector('span').textContent=name(secs[i-1])}else{sp.href=prev.href='#cover';sp.querySelector('small').textContent='출발';prev.querySelector('small').textContent='← 처음으로';sp.querySelector('span').textContent='표지';prev.querySelector('span').textContent='표지로 돌아가기'}
+      sp.style.visibility='';prev.hidden=false;if(i>0){sp.href=prev.href='#'+ids[i-1];sp.querySelector('small').textContent='이전 역';prev.querySelector('small').textContent='← 이전 역';sp.querySelector('span').textContent=prev.querySelector('span').textContent=name(secs[i-1])}else{sp.href=prev.href='#cover';sp.querySelector('small').textContent='처음으로';prev.querySelector('small').textContent='← 처음으로';sp.querySelector('span').textContent='표지로 돌아가기';prev.querySelector('span').textContent='표지로 돌아가기'}
       if(i<ids.length-1){next.hidden=false;sn.style.visibility='';sn.href=next.href='#'+ids[i+1];sn.querySelector('small').textContent='다음 역';next.querySelector('small').textContent='다음 역 →';sn.querySelector('span').textContent=next.querySelector('span').textContent=name(secs[i+1])}
       else{sn.style.visibility='hidden';next.hidden=true}
       secs[i].querySelectorAll('.reveal').forEach(r=>{r.classList.remove('in');r.querySelectorAll('.bars i').forEach(b=>b.style.width='0');io.observe(r)});
